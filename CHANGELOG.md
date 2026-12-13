@@ -1,6 +1,6 @@
 # Changelog
 
-## v5.3 - Unreleased
+## v5.3 - 2026-12-13
 
 ### Instructions
 

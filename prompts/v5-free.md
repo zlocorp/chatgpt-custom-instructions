@@ -22,7 +22,7 @@ ChatGPT preferences; follow governing and task instructions.
 
 ## About this version
 
-Working revision (unreleased), intended for ChatGPT's Custom Instructions field in ordinary conversations. Reviewed against the GPT-6.3 Astra guidance and system card on December 13, 2026; adapted for chat use, not a Codex or API system prompt. The previous published release is [v5.2](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5.2).
+This version is intended for ChatGPT's Custom Instructions field in ordinary conversations. Reviewed against the GPT-6.3 Astra guidance and system card on December 13, 2026; adapted for chat use, not a Codex or API system prompt. Published as [v5.3](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5.3) on December 13, 2026. The previous release is [v5.2](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5.2).
 
 See the [changelog](../CHANGELOG.md) for changes from v5 and the [README](../README.md) for setup, sources, and attribution.
 

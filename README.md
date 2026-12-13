@@ -15,7 +15,7 @@ Choose the version that fits your ChatGPT Custom Instructions field, copy its pr
 
 Choose by the limit shown in your account; see [OpenAI's Custom Instructions FAQ](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions). Both counts include the final newline, not the surrounding Markdown.
 
-> v5.3 is an unreleased working revision. The latest published release remains v5.2. Independently maintained; improvements in answer quality have not yet been demonstrated in controlled tests.
+> Independently maintained. Improvements in answer quality have not yet been demonstrated in controlled tests.
 
 ## Quick start
 
@@ -23,7 +23,7 @@ Choose by the limit shown in your account; see [OpenAI's Custom Instructions FAQ
 2. Open the version above and copy **only the text inside its code block**.
 3. Replace your previous general-purpose instructions and save.
 
-Download the previous published TXT files from [Release v5.2](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5.2). See the [changelog](CHANGELOG.md) for the version history.
+Download ready-to-use TXT files from [Release v5.3](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5.3). See the [changelog](CHANGELOG.md) for the version history.
 
 ## What changed in v5.3
 
