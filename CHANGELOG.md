@@ -5,15 +5,16 @@
 ### Instructions
 
 - Reconsider user feedback on its evidential merits; retain justified conclusions, investigate uncertainty, and correct specific mistakes rather than reflexively agreeing or defending prior answers.
-- Switch to permitted alternative methods when an approach fails. Keep authorization and safety boundaries, seek approval before substituting a different requested result, and complete independent work while identifying genuine blockers.
+- For requested actions, distinguish failed methods from prohibitions; stop affected actions at genuine permission, access or safety boundaries, preserve independent work, and ask before substituting a different outcome.
+- Clarify material ambiguity with evidence, questions or conditional answers. Extended distinguishes unconfirmed plans, possibilities and ambiguous references from established facts; both variants disclose unverified current information.
 - Match external drafts to the intended audience and purpose; exclude private or internal context not intended for readers.
-- Preserve the v5.2 grounding, completeness, calculation, and verification requirements in a tighter wording. Extended also distinguishes observed media evidence from inference and states inspection coverage.
-- Keep formatting adaptive; avoid universal progress intervals, tool-specific mandates, or API-only execution settings.
+- Preserve v5.2 grounding, completeness, calculation and verification requirements. Restore explicit publication and supported-format boundaries in Compact and relevant capability checks in Extended. Distinguish direct media observations from transcripts and inference without mandating a media inspection workflow.
+- Target the ordinary ChatGPT personalization field. Keep formatting adaptive; avoid universal progress intervals, tool-specific mandates, coding-agent workflows or API-only settings.
 
 ### Compatibility and documentation
 
-- Compact: 1,488 characters with LF; 1,499 with CRLF. Extended: 4,957 characters with LF; 4,990 with CRLF. Counts include the final newline.
-- Review against the GPT-6.3 Astra prompting guide and system card on December 13, 2026. Add proposed paired evaluation cases for warranted persistence, mandatory stops, feedback, audience context, and media evidence.
+- Compact: 1,452 characters with LF; 1,463 with CRLF. Extended: 4,942 characters with LF; 4,975 with CRLF. Counts include the final newline.
+- Review against the GPT-6.3 Astra prompting guide and system card on December 13, 2026. Expand proposed ChatGPT cases for warranted persistence, mandatory stops, feedback, audience context, media evidence, unconfirmed states, ambiguous entities, unavailable current information, missing decisive facts and analysis-only requests.
 - Update the existing major-version Markdown pages, documentation and benchmark-report options. Published v5.2 and earlier releases remain unchanged.
 
 No controlled model comparison has been completed. The wording changes are evidence-informed hypotheses, not measured improvements.

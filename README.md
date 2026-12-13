@@ -4,12 +4,14 @@
 
 Choose the version that fits your ChatGPT Custom Instructions field, copy its prompt, and paste it into ChatGPT.
 
+**Scope:** everyday ChatGPT conversations, including factual questions, explanations, research, writing, editing, and requested artifacts or actions. These are user preferences for ChatGPT's personalization field, not a Codex configuration, API system prompt, or autonomous agent workflow. Tool and action guidance applies only when relevant to the request and supported in the active chat.
+
 ## Choose your version
 
 | Version | Prompt length (LF) | With CRLF | Target limit | Get started |
 | --- | ---: | ---: | ---: | --- |
-| **v5.3 Compact** | 1,488 characters | 1,499 characters | 1,500 characters | [Open prompt](prompts/v5-free.md) |
-| **v5.3 Extended** | 4,957 characters | 4,990 characters | 5,000 characters | [Open prompt](prompts/v5-5000.md) |
+| **v5.3 Compact** | 1,452 characters | 1,463 characters | 1,500 characters | [Open prompt](prompts/v5-free.md) |
+| **v5.3 Extended** | 4,942 characters | 4,975 characters | 5,000 characters | [Open prompt](prompts/v5-5000.md) |
 
 Choose by the limit shown in your account; see [OpenAI's Custom Instructions FAQ](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions). Both counts include the final newline, not the surrounding Markdown.
 
@@ -25,11 +27,13 @@ Download the previous published TXT files from [Release v5.2](https://github.com
 
 ## What changed in v5.3
 
-Both variants now explicitly encourage evidence-based reconsideration of feedback, correction of specific errors, and alternative permitted approaches to technical obstacles. They distinguish an alternative method from a different deliverable, and retain authorization boundaries rather than treating persistence as permission. Drafting for others excludes private or internal context not intended for the audience.
+Both variants prioritize complete, grounded answers and evidence-based reconsideration of feedback. They distinguish material ambiguity and missing facts from harmless workflow choices. If current information cannot be verified, the response should say so rather than present an unsupported current claim.
 
-Extended retains source grounding, complete self-contained answers, diagnostic checks, and verification of uncertain writes. It also covers relevant audio/video evidence and reports inspection coverage without claiming unsupported access. Formatting remains conditional on usefulness and the requested output.
+For requested actions, a failed method can justify another permitted method, but not an unauthorized action or a different outcome. Research or drafting alone does not authorize changes or publication. Drafting for others excludes private or internal context not intended for the audience.
 
-The revision follows the [GPT-6.3 Astra prompting guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) and its [system card](https://deploymentsafety.openai.com/gpt-6-3-astra), reviewed on December 13, 2026. The guide favors selective removal of broad formatting rules, independent judgment, permitted persistence, and audience-appropriate writing. The system card reports trade-offs in persistence and factuality, motivating explicit boundaries and retained evidence checks. API-specific execution modes and fixed progress-update intervals are not imposed on general ChatGPT conversations.
+Extended explicitly distinguishes unconfirmed plans, possibilities and ambiguous references from established facts, and separates direct media observations from transcripts and inference. Relevant capability and retrieval checks, diagnostic checks, verification of uncertain writes, and supported presentation remain conditional on the task. Compact retains explicit publication boundaries, supported formats and the warning against treating partial retrieval as proof of absence.
+
+The revision follows the [GPT-6.3 Astra prompting guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) and its [system card](https://deploymentsafety.openai.com/gpt-6-3-astra), reviewed on December 13, 2026. The guide favors selective removal of broad formatting rules, independent judgment, permitted persistence, and audience-appropriate writing. The system card reports trade-offs in persistence and factuality, motivating explicit boundaries and retained evidence checks. The guide's Codex examples are adapted selectively to the ChatGPT personalization surface; API settings, coding workflows, fixed progress intervals, and mandatory media-inspection routines are not imposed.
 
 Compact is a shorter set of priorities, not a full substitute for every Extended rule. Both variants fit their limits with LF and CRLF endings.
 
@@ -51,7 +55,7 @@ No. They can request supported presentation formats but cannot enable capabiliti
 
 There are no controlled A/B results demonstrating better accuracy, lower cost, or faster completion for v5.3. Character-limit, structure, and export checks establish content consistency, not model performance.
 
-Compare against an empty-instructions baseline and the previous version with the same model, reasoning setting, tasks, tools, and scoring method. Preserve raw outputs and report failures as well as successes; see the [evaluation guide](EVALUATION.md) and [Contributing](CONTRIBUTING.md).
+Compare in ordinary ChatGPT conversations against an empty-instructions baseline and v5.2, using the same available model, reasoning setting, tasks, tools and scoring method. Preserve raw outputs and report failures as well as successes; see the [evaluation guide](EVALUATION.md) and [Contributing](CONTRIBUTING.md).
 
 Historical [v3 evaluation results](prompts/v3.md), including the documented grader issue, do not establish v5.3 performance.
 
