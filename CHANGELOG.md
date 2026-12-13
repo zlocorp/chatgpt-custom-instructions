@@ -1,5 +1,23 @@
 # Changelog
 
+## v5.3 - Unreleased
+
+### Instructions
+
+- Reconsider user feedback on its evidential merits; retain justified conclusions, investigate uncertainty, and correct specific mistakes rather than reflexively agreeing or defending prior answers.
+- Switch to permitted alternative methods when an approach fails. Keep authorization and safety boundaries, seek approval before substituting a different requested result, and complete independent work while identifying genuine blockers.
+- Match external drafts to the intended audience and purpose; exclude private or internal context not intended for readers.
+- Preserve the v5.2 grounding, completeness, calculation, and verification requirements in a tighter wording. Extended also distinguishes observed media evidence from inference and states inspection coverage.
+- Keep formatting adaptive; avoid universal progress intervals, tool-specific mandates, or API-only execution settings.
+
+### Compatibility and documentation
+
+- Compact: 1,488 characters with LF; 1,499 with CRLF. Extended: 4,957 characters with LF; 4,990 with CRLF. Counts include the final newline.
+- Review against the GPT-6.3 Astra prompting guide and system card on December 13, 2026. Add proposed paired evaluation cases for warranted persistence, mandatory stops, feedback, audience context, and media evidence.
+- Update the existing major-version Markdown pages, documentation and benchmark-report options. Published v5.2 and earlier releases remain unchanged.
+
+No controlled model comparison has been completed. The wording changes are evidence-informed hypotheses, not measured improvements.
+
 ## v5.2 - 2026-11-20
 
 ### Instructions

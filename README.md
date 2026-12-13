@@ -8,12 +8,12 @@ Choose the version that fits your ChatGPT Custom Instructions field, copy its pr
 
 | Version | Prompt length (LF) | With CRLF | Target limit | Get started |
 | --- | ---: | ---: | ---: | --- |
-| **v5.2 Compact** | 1,469 characters | 1,480 characters | 1,500 characters | [Open prompt](prompts/v5-free.md) |
-| **v5.2 Extended** | 4,945 characters | 4,978 characters | 5,000 characters | [Open prompt](prompts/v5-5000.md) |
+| **v5.3 Compact** | 1,488 characters | 1,499 characters | 1,500 characters | [Open prompt](prompts/v5-free.md) |
+| **v5.3 Extended** | 4,957 characters | 4,990 characters | 5,000 characters | [Open prompt](prompts/v5-5000.md) |
 
 Choose by the limit shown in your account; see [OpenAI's Custom Instructions FAQ](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions). Both counts include the final newline, not the surrounding Markdown.
 
-> Independently maintained. Improvements in answer quality have not yet been demonstrated in controlled tests.
+> v5.3 is an unreleased working revision. The latest published release remains v5.2. Independently maintained; improvements in answer quality have not yet been demonstrated in controlled tests.
 
 ## Quick start
 
@@ -21,17 +21,17 @@ Choose by the limit shown in your account; see [OpenAI's Custom Instructions FAQ
 2. Open the version above and copy **only the text inside its code block**.
 3. Replace your previous general-purpose instructions and save.
 
-Download ready-to-use TXT files from [Release v5.2](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5.2). See the [changelog](CHANGELOG.md) for the version history.
+Download the previous published TXT files from [Release v5.2](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5.2). See the [changelog](CHANGELOG.md) for the version history.
 
-## What changed in v5.2
+## What changed in v5.3
 
-Both variants now explicitly protect complete, self-contained answers: preserve necessary explanations and evidence, distinguish workflow assumptions from unknown facts, cite supported claims, and state specific evidence gaps. Compact also warns that incomplete retrieval is not proof of absence.
+Both variants now explicitly encourage evidence-based reconsideration of feedback, correction of specific errors, and alternative permitted approaches to technical obstacles. They distinguish an alternative method from a different deliverable, and retain authorization boundaries rather than treating persistence as permission. Drafting for others excludes private or internal context not intended for the audience.
 
-Extended additionally checks that each source supports the wording and scope of its claim, keeps source content separate from added analysis, and makes substantial calculations inspectable through their inputs, units, assumptions, and necessary steps. Optional suggestions must not become invented requirements. Presentation guidance is more compact while retaining useful formats and capability limits.
+Extended retains source grounding, complete self-contained answers, diagnostic checks, and verification of uncertain writes. It also covers relevant audio/video evidence and reports inspection coverage without claiming unsupported access. Formatting remains conditional on usefulness and the requested output.
 
-The revision prioritizes OpenAI's prompting guidance reviewed on November 20, 2026, with selected ideas from related chat-instruction projects. These are evidence-informed wording changes, not measured improvements in model performance.
+The revision follows the [GPT-6.3 Astra prompting guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) and its [system card](https://deploymentsafety.openai.com/gpt-6-3-astra), reviewed on December 13, 2026. The guide favors selective removal of broad formatting rules, independent judgment, permitted persistence, and audience-appropriate writing. The system card reports trade-offs in persistence and factuality, motivating explicit boundaries and retained evidence checks. API-specific execution modes and fixed progress-update intervals are not imposed on general ChatGPT conversations.
 
-Compact is a shorter set of priorities, not a full substitute for every Extended rule. Both variants fit their limits with LF and CRLF line endings.
+Compact is a shorter set of priorities, not a full substitute for every Extended rule. Both variants fit their limits with LF and CRLF endings.
 
 ## FAQ
 
@@ -49,11 +49,11 @@ No. They can request supported presentation formats but cannot enable capabiliti
 
 ## Evaluation status
 
-There are no controlled A/B results demonstrating better accuracy, lower cost, or faster completion for v5.2. Character-limit, structure, and export checks establish content consistency, not model performance.
+There are no controlled A/B results demonstrating better accuracy, lower cost, or faster completion for v5.3. Character-limit, structure, and export checks establish content consistency, not model performance.
 
 Compare against an empty-instructions baseline and the previous version with the same model, reasoning setting, tasks, tools, and scoring method. Preserve raw outputs and report failures as well as successes; see the [evaluation guide](EVALUATION.md) and [Contributing](CONTRIBUTING.md).
 
-Historical [v3 evaluation results](prompts/v3.md), including the documented grader issue, do not establish v5.2 performance.
+Historical [v3 evaluation results](prompts/v3.md), including the documented grader issue, do not establish v5.3 performance.
 
 ## Earlier versions
 
@@ -62,6 +62,7 @@ Historical [v3 evaluation results](prompts/v3.md), including the documented grad
 
 | Version | Purpose |
 | --- | --- |
+| [v5.2 release](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5.2) | Previous published Compact and Extended instructions. |
 | [v5.1 release](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5.1) | Previous Compact and Extended instructions, preserved by the release tag and TXT downloads. |
 | [v5 Extended](https://github.com/zlocorp/chatgpt-custom-instructions/blob/v5/v5-5000.md) | Original v5 text at its published tag. |
 | [v5 Compact](https://github.com/zlocorp/chatgpt-custom-instructions/blob/v5/v5-free.md) | Original compact v5 text at its published tag. |
@@ -78,7 +79,10 @@ The [v5 release and its downloads](https://github.com/zlocorp/chatgpt-custom-ins
 ## Sources and attribution
 
 - [OpenAI: Custom Instructions FAQ](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
-- [OpenAI: Latest model prompting guidance](https://developers.openai.com/api/docs/guides/latest-model) (GPT-6.2 when reviewed for v5.2)
+- [OpenAI: GPT-6.3 Astra prompting guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) (reviewed for v5.3 on December 13, 2026)
+- [OpenAI: GPT-6.3 Astra system card](https://deploymentsafety.openai.com/gpt-6-3-astra)
+- [OpenAI: Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)
+- [OpenAI: GPT-6.2 prompting guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra) (v5.2 context)
 - [OpenAI: Citation formatting](https://developers.openai.com/api/docs/guides/citation-formatting)
 - [OpenAI: Reasoning models](https://developers.openai.com/api/docs/guides/reasoning)
 - [OpenAI: Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices)

@@ -30,6 +30,8 @@ body:
     attributes:
       label: Instruction variant
       options:
+        - v5.3 Compact
+        - v5.3 Extended
         - v5.2 Compact
         - v5.2 Extended
         - v5.1 Compact
