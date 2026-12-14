@@ -108,7 +108,8 @@ def render_release_notes(tag: str, prompts: dict[str, str]) -> str:
         "Choose the variant that fits the limit shown in your account. Counts include the final LF newline.\n\n"
         "Copy one TXT attachment into ChatGPT Custom Instructions, replacing previous general-purpose instructions.\n\n"
         "Performance improvements have not yet been established in controlled tests. "
-        "See the repository README for setup and attribution.\n"
+        "See the repository README for setup, LICENSE for the GPL-3.0-only terms, "
+        "and THIRD_PARTY_NOTICES.md for license scope and provenance.\n"
     )
 
 
@@ -122,6 +123,12 @@ def export_assets(output_dir: Path, tag: str, prompts: dict[str, str]) -> None:
         print(f"BUILT {path.name}")
     (output_dir / "release-notes.md").write_text(render_release_notes(tag, prompts), encoding="utf-8")
     print("BUILT release-notes.md")
+    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+        data = (ROOT / name).read_bytes()
+        (output_dir / name).write_bytes(data)
+        if (output_dir / name).read_bytes() != data:
+            raise ValueError(f"Failed to verify generated {name}")
+        print(f"BUILT {name}")
 
 
 def main(argv: list[str] | None = None) -> None:

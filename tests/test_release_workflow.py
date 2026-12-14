@@ -32,7 +32,7 @@ if a[0] == "api":
 elif a[:2] == ["release", "create"]:
     if s.get("release"):
         raise SystemExit("duplicate release")
-    files = [pathlib.Path(x) for x in a if x.endswith(".txt")]
+    files = [pathlib.Path(x) for x in a if x.endswith(".txt") or pathlib.Path(x).name in {"LICENSE", "THIRD_PARTY_NOTICES.md"}]
     s["release"] = dict(id=101, tag_name=a[2], target_commitish=option("--target"),
                         name=option("--title"), draft=True, prerelease=False,
                         body=pathlib.Path(option("--notes-file")).read_text(),
@@ -84,6 +84,8 @@ class ReleasePublicationTests(unittest.TestCase):
         for variant in ("compact", "extended"):
             (self.assets / f"custom-instructions-{variant}.txt").write_text(f"{variant}\n")
         (self.assets / "release-notes.md").write_text("v5.1 notes\n")
+        for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+            (self.assets / name).write_text(f"fixture {name}\n")
         self.state = self.base / "state.json"
         self.state.write_text(json.dumps(dict(release=None, creates=0, publishes=0)))
         bindir = self.base / "bin"
@@ -99,7 +101,7 @@ class ReleasePublicationTests(unittest.TestCase):
         return subprocess.run(["git", *args], cwd=self.repo, check=True, text=True, capture_output=True).stdout.strip()
 
     def seed_draft(self, draft=True):
-        uploads = {p.name: p.read_text() for p in self.assets.glob("*.txt")}
+        uploads = {p.name: p.read_text() for p in self.assets.iterdir() if p.name != "release-notes.md"}
         release = dict(id=101, tag_name="v5.1", target_commitish=self.previous,
             name="v5.1 - ChatGPT Custom Instructions", draft=draft, prerelease=False,
             body=(self.assets / "release-notes.md").read_text(),
@@ -123,6 +125,7 @@ class ReleasePublicationTests(unittest.TestCase):
         state = json.loads(self.state.read_text())
         self.assertEqual(state["creates"], 1)
         self.assertEqual(state["publishes"], 1)
+        self.assertEqual(set(state["uploads"]), {"custom-instructions-compact.txt", "custom-instructions-extended.txt", "LICENSE", "THIRD_PARTY_NOTICES.md"})
         self.assertEqual(self.git("ls-remote", "origin", "refs/tags/v5.1").split()[0], self.head)
 
     def test_resumes_matching_draft_without_recreating_or_uploading(self):
@@ -152,6 +155,14 @@ class ReleasePublicationTests(unittest.TestCase):
         self.seed_draft()
         data = json.loads(self.state.read_text())
         data["uploads"]["custom-instructions-compact.txt"] = "changed\n"
+        self.state.write_text(json.dumps(data))
+        self.assertNotEqual(self.run_publication().returncode, 0)
+        self.assertEqual(json.loads(self.state.read_text())["publishes"], 0)
+
+    def test_rejects_draft_with_different_license_bytes(self):
+        self.seed_draft()
+        data = json.loads(self.state.read_text())
+        data["uploads"]["LICENSE"] = "different license\n"
         self.state.write_text(json.dumps(data))
         self.assertNotEqual(self.run_publication().returncode, 0)
         self.assertEqual(json.loads(self.state.read_text())["publishes"], 0)

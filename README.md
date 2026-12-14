@@ -1,103 +1,64 @@
 # ChatGPT Custom Instructions
 
-**Task-adaptive instructions for clear answers, grounded research, and useful presentation.**
+**General-purpose preferences for accurate, complete, useful ChatGPT answers.**
 
-Choose the version that fits your ChatGPT Custom Instructions field, copy its prompt, and paste it into ChatGPT.
-
-**Scope:** everyday ChatGPT conversations, including factual questions, explanations, research, writing, editing, and requested artifacts or actions. These are user preferences for ChatGPT's personalization field, not a Codex configuration, API system prompt, or autonomous agent workflow. Tool and action guidance applies only when relevant to the request and supported in the active chat.
+This independently maintained project focuses on everyday ChatGPT conversations: explanations, factual questions, research, writing, editing, and requested artifacts or actions. It is not a Codex configuration, API system prompt, or autonomous agent workflow.
 
 ## Choose your version
 
 | Version | Prompt length (LF) | With CRLF | Target limit | Get started |
 | --- | ---: | ---: | ---: | --- |
-| **v5.3 Compact** | 1,452 characters | 1,463 characters | 1,500 characters | [Open prompt](prompts/v5-free.md) |
-| **v5.3 Extended** | 4,942 characters | 4,975 characters | 5,000 characters | [Open prompt](prompts/v5-5000.md) |
+| **v6.0 Compact** | 1,452 characters | 1,463 characters | 1,500 characters | [Open prompt](prompts/v6-free.md) |
+| **v6.0 Extended** | 4,942 characters | 4,975 characters | 5,000 characters | [Open prompt](prompts/v6-5000.md) |
 
-Choose by the limit shown in your account; see [OpenAI's Custom Instructions FAQ](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions). Both counts include the final newline, not the surrounding Markdown.
+Choose by the character limit actually shown in your account. Counts include the final newline and exclude surrounding Markdown. Compact is a prioritized subset, not a line-for-line replacement for Extended.
 
-> Independently maintained. Improvements in answer quality have not yet been demonstrated in controlled tests.
+> v6.0 is a working revision preparing the project for standalone maintenance. The latest published release is [v5.3](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5.3), whose instruction text is unchanged in v6.0.
 
 ## Quick start
 
 1. Open **ChatGPT → Settings → Personalization → Custom Instructions**.
-2. Open the version above and copy **only the text inside its code block**.
-3. Replace your previous general-purpose instructions and save.
+2. Copy only the text inside the code block of one variant.
+3. Replace any previous general-purpose instructions and save.
 
-Download ready-to-use TXT files from [Release v5.3](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5.3). See the [changelog](CHANGELOG.md) for the version history.
+Ready-to-use TXT files are available in the [latest published release](https://github.com/zlocorp/chatgpt-custom-instructions/releases/latest).
 
-## What changed in v5.3
+## Design principles
 
-Both variants prioritize complete, grounded answers and evidence-based reconsideration of feedback. They distinguish material ambiguity and missing facts from harmless workflow choices. If current information cannot be verified, the response should say so rather than present an unsupported current claim.
+- Cover the requested parts with necessary explanations and evidence; never invent facts, sources, credentials or claims of completion.
+- Verify relevant primary sources and distinguish supported claims, uncertainties, assumptions and inferences.
+- Respond to objections on the evidence, rather than automatically agreeing or defending mistakes.
+- Adapt presentation and verification to the task. Complete authorized work using supported capabilities and respect permission boundaries.
+- Preserve meaning, audience, voice and format in requested writing; do not impose a personality or compulsory answer template.
 
-For requested actions, a failed method can justify another permitted method, but not an unauthorized action or a different outcome. Research or drafting alone does not authorize changes or publication. Drafting for others excludes private or internal context not intended for the audience.
+The prompt text was last revised against GPT-6.3 Astra guidance and its system card on December 13, 2026. Official recommendations take priority; compatible principles from related projects are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Extended explicitly distinguishes unconfirmed plans, possibilities and ambiguous references from established facts, and separates direct media observations from transcripts and inference. Relevant capability and retrieval checks, diagnostic checks, verification of uncertain writes, and supported presentation remain conditional on the task. Compact retains explicit publication boundaries, supported formats and the warning against treating partial retrieval as proof of absence.
+## Compatibility and evaluation
 
-The revision follows the [GPT-6.3 Astra prompting guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) and its [system card](https://deploymentsafety.openai.com/gpt-6-3-astra), reviewed on December 13, 2026. The guide favors selective removal of broad formatting rules, independent judgment, permitted persistence, and audience-appropriate writing. The system card reports trade-offs in persistence and factuality, motivating explicit boundaries and retained evidence checks. The guide's Codex examples are adapted selectively to the ChatGPT personalization surface; API settings, coding workflows, fixed progress intervals, and mandatory media-inspection routines are not imposed.
+Custom Instructions express preferences. They do not select a model, set API parameters, install tools, unlock unsupported formats, or expand permissions. Add personal preferences separately when useful and within your field limit.
 
-Compact is a shorter set of priorities, not a full substitute for every Extended rule. Both variants fit their limits with LF and CRLF endings.
+No controlled behavioral A/B comparison has established better accuracy, speed, or cost. CI checks lengths, local links, extraction and release tooling, not model-answer quality. See [EVALUATION.md](EVALUATION.md) for a reproducible ChatGPT test protocol and [CONTRIBUTING.md](CONTRIBUTING.md) for feedback.
 
-## FAQ
+## Releases
 
-### Can I combine these with my existing instructions?
+Earlier maintained editions are preserved at their original tags and downloads: [v5.3](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5.3), [v5.2](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5.2), [v5.1](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5.1), and [v5](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5).
 
-Replace your previous general-purpose block to avoid contradictions. Add personal preferences only if needed and within your field limit; the supplied prompts leave little room for additions.
+The active tree contains only the current prompt pair. See [CHANGELOG.md](CHANGELOG.md) and the [release procedure](release/README.md).
 
-### Do these require a particular model or plugin?
+## Sources
 
-No. They describe behavioral preferences, not a model choice, new tools, or additional permissions. Results vary by model and task.
-
-### Do these enable Intelligent UI or other features?
-
-No. They can request supported presentation formats but cannot enable capabilities missing from the active ChatGPT mode.
-
-## Evaluation status
-
-There are no controlled A/B results demonstrating better accuracy, lower cost, or faster completion for v5.3. Character-limit, structure, and export checks establish content consistency, not model performance.
-
-Compare in ordinary ChatGPT conversations against an empty-instructions baseline and v5.2, using the same available model, reasoning setting, tasks, tools and scoring method. Preserve raw outputs and report failures as well as successes; see the [evaluation guide](EVALUATION.md) and [Contributing](CONTRIBUTING.md).
-
-Historical [v3 evaluation results](prompts/v3.md), including the documented grader issue, do not establish v5.3 performance.
-
-## Earlier versions
-
-<details>
-<summary>Browse v1-v5 and historical evaluation material</summary>
-
-| Version | Purpose |
-| --- | --- |
-| [v5.2 release](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5.2) | Previous published Compact and Extended instructions. |
-| [v5.1 release](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5.1) | Previous Compact and Extended instructions, preserved by the release tag and TXT downloads. |
-| [v5 Extended](https://github.com/zlocorp/chatgpt-custom-instructions/blob/v5/v5-5000.md) | Original v5 text at its published tag. |
-| [v5 Compact](https://github.com/zlocorp/chatgpt-custom-instructions/blob/v5/v5-free.md) | Original compact v5 text at its published tag. |
-| [v4 Extended](prompts/v4-5000.md) | Earlier 5,000-character edition. |
-| [v4 Compact](prompts/v4-free.md) | Earlier 1,500-character edition. |
-| [v3](prompts/v3.md) | Historical prompt and evaluation caveats. |
-| [v2](prompts/v2.md) | Earlier iteration. |
-| [v1](prompts/v1.md) | Earlier iteration. |
-
-The [v5 release and its downloads](https://github.com/zlocorp/chatgpt-custom-instructions/releases/tag/v5) remain unchanged. Minor updates reuse the current major-version Markdown files; each release tag preserves its own source snapshot.
-
-</details>
-
-## Sources and attribution
-
-- [OpenAI: Custom Instructions FAQ](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
-- [OpenAI: GPT-6.3 Astra prompting guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) (reviewed for v5.3 on December 13, 2026)
+- [OpenAI: ChatGPT Custom Instructions FAQ](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
+- [OpenAI: GPT-6.3 Astra prompting guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra)
 - [OpenAI: GPT-6.3 Astra system card](https://deploymentsafety.openai.com/gpt-6-3-astra)
-- [OpenAI: Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)
-- [OpenAI: GPT-6.2 prompting guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra) (v5.2 context)
+- [OpenAI: GPT-6.2 prompting guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra)
 - [OpenAI: Citation formatting](https://developers.openai.com/api/docs/guides/citation-formatting)
-- [OpenAI: Reasoning models](https://developers.openai.com/api/docs/guides/reasoning)
 - [OpenAI: Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
-- [OpenAI: Model Spec, October 29, 2026](https://model-spec.openai.com/2026-10-29.html)
-- [OpenAI: Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) (earlier context)
+- [OpenAI: Model Spec](https://model-spec.openai.com/)
+- [OpenAI: ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)
 - [OpenAI: Intelligent UI in ChatGPT](https://help.openai.com/en/articles/20001598-intelligent-ui-in-chatgpt)
-- [OpenAI: ChatGPT release notes](https://help.openai.com/en/articles/6825453/chatgpt-release-notes)
-- [OpenAI: GPT-5 Prompting Guide](https://cookbook.openai.com/examples/gpt-5/gpt-5_prompting_guide) (historical context)
 
-Related chat-instruction projects reviewed for v5.2 include [admknight's scope-control rules](https://github.com/admknight/universal-chatgpt-custom-instructions/blob/7cc588b8423974cfe0a429bd0535ef6d2e3ab10d/COPY-THIS-Plus-Pro-Business-Enterprise-Education.txt), [Artur Bikbaev's calculation guidance](https://github.com/arturbikbaev/Custom-Instructions-for-ChatGPT/blob/dc8c226e98d105d3c66c097257f81f203512d91f/README.md), and [GPT-Helper's mobile source checks](https://github.com/FFriends/GPT-Helper/blob/12edc146f6f932ee1886899d9741662e2d31ccdd/MOBILE_CUSTOM_INSTRUCTIONS_EN.md). Individual principles were adapted; their complete prompts and performance claims are not adopted.
+## License
 
-This is an independently maintained fork of [thedisciple/chatgpt-custom-instructions](https://github.com/thedisciple/chatgpt-custom-instructions), itself a fork of [Denis Shiryaev's original project](https://github.com/DenisSergeevitch/chatgpt-custom-instructions). Earlier versions and contributions retain their original attribution.
+The maintainer's own copyrightable contributions in the v6.0 distribution are offered under [GNU GPLv3 (GPL-3.0-only)](LICENSE), to the extent the maintainer holds the necessary rights. Third-party rights and earlier snapshots are not relicensed. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for scope, provenance and limitations.
 
-Suggestions and reproducible evaluations are welcome; see [Contributing](CONTRIBUTING.md).
+Using the instructions does not by itself place ordinary ChatGPT responses under GPLv3. Distribution of the instructions or covered modifications must comply with applicable terms.

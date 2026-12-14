@@ -202,7 +202,7 @@ class ContentChecksTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 load_validated_prompts(root, "v5.2")
 
-    def test_archived_prompt_links_and_figures_are_checked(self):
+    def test_prompt_relative_links_and_figures_are_checked(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)
             sources = root / "prompts"
@@ -217,15 +217,15 @@ class ContentChecksTests(unittest.TestCase):
                     "The prompt contains **4 characters**.\n```text\nHEY\n```\n",
                     encoding="utf-8",
                 )
-            (sources / "v3.md").write_text(
-                "[Home](../README.md)\n![Chart](assets/v3_graph.png)\n",
+            (sources / "example.md").write_text(
+                "[Home](../README.md)\n![Chart](assets/example.png)\n",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "missing local"):
                 load_validated_prompts(root, "v5.1")
             figures = sources / "assets"
             figures.mkdir()
-            (figures / "v3_graph.png").write_bytes(b"historical graph")
+            (figures / "example.png").write_bytes(b"example figure")
             self.assertEqual(
                 load_validated_prompts(root, "v5.1"),
                 {"compact": "HEY\n", "extended": "HEY\n"},
@@ -252,6 +252,15 @@ class ContentChecksTests(unittest.TestCase):
             self.assertIn("4 / 1,500 characters", notes)
             self.assertIn("4 / 5,000 characters", notes)
             self.assertEqual(notes, render_release_notes("v5.1", prompts))
+            root = Path(__file__).resolve().parents[1]
+            for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+                self.assertEqual((out / name).read_bytes(), (root / name).read_bytes())
+
+    def test_active_prompt_pair_only(self):
+        root = Path(__file__).resolve().parents[1]
+        major = source_version(latest_version(root))
+        self.assertEqual({p.name for p in (root / "prompts").glob("*.md")},
+                         {f"{major}-free.md", f"{major}-5000.md"})
 
 
 if __name__ == "__main__":

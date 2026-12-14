@@ -1,51 +1,34 @@
-name: Prompt change
-description: Propose a focused wording change tied to a concrete failure mode.
-title: "[Prompt]: "
+name: Instruction proposal
+description: Suggest a narrowly scoped improvement supported by a concrete example.
+title: "[Proposal]: "
 body:
   - type: textarea
-    id: failure
+    id: symptom
     attributes:
-      label: Current failure mode
-      description: What goes wrong today, and in what kind of task or environment?
+      label: Observed problem
+      description: Give a ChatGPT example, the variant in use and the outcome you expected.
     validations:
       required: true
-
   - type: textarea
-    id: proposal
+    id: change
     attributes:
-      label: Proposed change
-      description: Show the smallest wording change that could address the problem.
+      label: Suggested wording and rationale
+      description: Identify the rule to change and explain how it would address the observed issue.
     validations:
       required: true
-
-  - type: textarea
-    id: example
-    attributes:
-      label: Example
-      description: Provide a minimal input/output example or a reproducible test.
-    validations:
-      required: true
-
-  - type: textarea
-    id: evidence
-    attributes:
-      label: Evidence or rationale
-      description: Link primary sources or comparison results when the claim is externally verifiable.
-
   - type: textarea
     id: tradeoffs
     attributes:
-      label: Trade-offs
-      description: What could this change make worse, and which prompt variants would it affect?
+      label: Evidence and potential regressions
+      description: Include comparable results or primary-source links and describe behavior that should remain unchanged.
     validations:
       required: true
-
   - type: checkboxes
     id: scope
     attributes:
-      label: Scope checks
+      label: Contribution scope
       options:
-        - label: The proposal is general-purpose and contains no account-specific or personal settings.
+        - label: The proposal is for general-purpose ChatGPT conversations and contains no private information.
           required: true
-        - label: I checked whether the wording changes the published character count.
+        - label: I have the right to contribute the proposed material under GPL-3.0-only.
           required: true

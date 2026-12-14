@@ -1,35 +1,28 @@
-name: Benchmark or A/B result
-description: Share a reproducible comparison of an instruction variant against a baseline.
-title: "[Eval]: "
+name: ChatGPT comparison
+description: Record a controlled comparison or a reproducible answer-quality problem.
+title: "[Comparison]: "
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Thanks for testing this. Reproducible negative and mixed results are just as valuable as positive ones.
-
   - type: input
     id: model
     attributes:
-      label: Model and snapshot
-      description: Include the exact model identifier or the closest available date/version, and the date tested.
-      placeholder: "Exact model or snapshot; YYYY-MM-DD"
+      label: Model and test date
+      placeholder: "Visible model, date"
     validations:
       required: true
-
   - type: input
     id: environment
     attributes:
-      label: Environment
-      description: Specify Chat, Work, or API, plus plan, reasoning effort, tools, memory, personality, and project guidance when applicable.
-      placeholder: "Example: ChatGPT Plus / Chat / High / search on / memory off / default style"
+      label: ChatGPT environment
+      description: Plan, reasoning effort, tool availability, memory, personality, project settings.
     validations:
       required: true
-
   - type: dropdown
     id: variant
     attributes:
-      label: Instruction variant
+      label: Tested version
       options:
+        - v6.0 Compact
+        - v6.0 Extended
         - v5.3 Compact
         - v5.3 Extended
         - v5.2 Compact
@@ -38,58 +31,34 @@ body:
         - v5.1 Extended
         - v5 Compact
         - v5 Extended
-        - v4 Compact
-        - v4 Extended
-        - v3
         - Other
     validations:
       required: true
-
   - type: textarea
-    id: task_set
+    id: fixture
     attributes:
-      label: Tasks or dataset
-      description: Describe the task set, sample size, and how examples were selected.
+      label: Request and reference facts
+      description: Provide reproducible inputs, expected behavior, sources and constraints.
     validations:
       required: true
-
-  - type: textarea
-    id: comparison
-    attributes:
-      label: Comparison method
-      description: Explain the baseline, scoring method, grader, repetitions, and controls.
-      placeholder: "Baseline vs instruction variant, same model/settings/sample..."
-    validations:
-      required: true
-
   - type: textarea
     id: results
     attributes:
-      label: Results
-      description: Include aggregate numbers and representative wins, failures, or regressions.
+      label: Comparison and observations
+      description: Identify the baseline, settings held constant, sample size, outputs, grading and concrete failures.
     validations:
       required: true
-
-  - type: input
-    id: artifacts
-    attributes:
-      label: Raw outputs or artifacts
-      description: Link raw data, scripts, or a shareable subset if available. Remove private or sensitive data.
-
   - type: textarea
-    id: limitations
+    id: limits
     attributes:
       label: Limitations
-      description: Note uncertainty, possible bias, parsing issues, or anything that limits the conclusion.
+      description: Describe uncontrolled differences, uncertainty and whether tools were simulated.
     validations:
       required: true
-
   - type: checkboxes
-    id: checks
+    id: consent
     attributes:
-      label: Reporting checks
+      label: Safe reporting
       options:
-        - label: I compared against a clearly defined baseline.
-          required: true
-        - label: I have not included private, confidential, or personal data.
+        - label: I have removed confidential or personal information and can share the supplied material.
           required: true

@@ -32,6 +32,8 @@ if [[ ${#release_ids[@]} -eq 0 ]]; then
   gh release create "$RELEASE_TAG" \
     "$RUNNER_TEMP/release/custom-instructions-compact.txt" \
     "$RUNNER_TEMP/release/custom-instructions-extended.txt" \
+    "$RUNNER_TEMP/release/LICENSE" \
+    "$RUNNER_TEMP/release/THIRD_PARTY_NOTICES.md" \
     --draft --verify-tag --fail-on-no-commits --target "$head" \
     --title "$RELEASE_TAG - ChatGPT Custom Instructions" \
     --notes-file "$RUNNER_TEMP/release/release-notes.md" "${flags[@]}"
@@ -60,18 +62,19 @@ if not re.fullmatch(r"[0-9a-f]{40}", target):
 subprocess.run(["git", "merge-base", "--is-ancestor", target, "HEAD"], check=True)
 if release["body"] != (root / "release" / "release-notes.md").read_text():
     raise SystemExit("Draft notes differ from the validated release notes")
-expected = {"custom-instructions-compact.txt", "custom-instructions-extended.txt"}
+expected = {"custom-instructions-compact.txt", "custom-instructions-extended.txt", "LICENSE", "THIRD_PARTY_NOTICES.md"}
 assets = release["assets"]
-if len(assets) != 2 or {a["name"] for a in assets} != expected:
-    raise SystemExit("Draft must contain exactly the two expected TXT assets")
+if len(assets) != len(expected) or {a["name"] for a in assets} != expected:
+    raise SystemExit("Draft must contain the two prompts, license and provenance notice")
 for asset in assets:
     if asset["state"] != "uploaded" or asset["size"] != (root / "release" / asset["name"]).stat().st_size:
         raise SystemExit("Draft attachment is incomplete or has a different size")
 PY
 
-gh release download "$RELEASE_TAG" --dir "$RUNNER_TEMP/release-check" --pattern 'custom-instructions-*.txt'
-cmp "$RUNNER_TEMP/release/custom-instructions-compact.txt" "$RUNNER_TEMP/release-check/custom-instructions-compact.txt"
-cmp "$RUNNER_TEMP/release/custom-instructions-extended.txt" "$RUNNER_TEMP/release-check/custom-instructions-extended.txt"
+gh release download "$RELEASE_TAG" --dir "$RUNNER_TEMP/release-check" --pattern 'custom-instructions-*.txt' --pattern LICENSE --pattern THIRD_PARTY_NOTICES.md
+for name in custom-instructions-compact.txt custom-instructions-extended.txt LICENSE THIRD_PARTY_NOTICES.md; do
+  cmp "$RUNNER_TEMP/release/$name" "$RUNNER_TEMP/release-check/$name"
+done
 # Draft creation does not guarantee that GitHub has materialized the tag.
 ensure_tag
 latest=true

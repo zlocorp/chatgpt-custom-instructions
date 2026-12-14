@@ -1,30 +1,25 @@
-# Publishing releases
+# Release procedure
 
-Versioned Markdown files in `prompts/` are the source of truth. GitHub Actions generates the two TXT attachments; do not maintain separate copies in Git.
+The current major-version Markdown pair in `prompts/` is canonical. Old prompt sources remain accessible at their published tags; do not keep redundant copies in the active tree.
 
-## Prepare a version
+## Prepare
 
-1. For a minor release such as `v5.3`, update `prompts/v5-free.md` and `prompts/v5-5000.md` in place; for a new major version such as `v6`, create `prompts/v6-free.md` and `prompts/v6-5000.md`. Previous releases are preserved by their tags and attachments.
-2. Update declared LF/CRLF counts, the README table, feedback-form options, and `CHANGELOG.md`. Use a changelog heading such as `## v5.3 - YYYY-MM-DD`.
-3. Merge the changes into `main` and verify that **Content checks** passes.
+1. For a minor release such as v6.1, edit the v6 source pair in place. For a new major release, move the active pair to the new major-version filenames.
+2. Update README counts, the version heading in CHANGELOG, feedback form choices and prompt page headings. Keep both LF and CRLF versions within their limits.
+3. Check the license and provenance notice. Before the v6.0 publication, complete administrative detachment, verify the saved historical releases, and resolve any remaining rights questions.
+4. Merge into main and verify successful Content checks.
 
 ## Publish
 
-Create and push the version tag on the tested commit. Alternatively, create a branch named `release/v5.3` at that exact commit. Creating or updating this branch is an explicit publication request: the workflow creates the corresponding tag and release after validation, then removes the request branch after success.
+Push a version tag on the tested commit, or create an explicit request branch such as `release/v6.0` at that commit. Only these requests trigger publication. The workflow validates the exact source, generates TXT assets, includes the license and provenance notice, and verifies uploaded bytes before publishing. The source commit must belong to main.
 
-Both routes run the tests, validate the major-version source files at the requested tag's commit, generate TXT and notes, and include the exact release tag's changelog entry. The workflow verifies the uploaded files before publishing the draft release. A tag or release that already points to different content is never overwritten.
+For prereleases, use the same major-version sources and an exact prerelease changelog heading. Prereleases are not marked as latest. A published release or tag must never be overwritten.
 
-Only release-tag pushes or creation/update of a `release/v...` branch can publish. Ordinary commits to `main` and unrelated branches do not publish releases. The source commit must already belong to `main`.
-
-Prerelease tags such as `v6-rc.1` use the same `prompts/v6-free.md` and `prompts/v6-5000.md` sources and need an exact `v6-rc.1` changelog entry. Prereleases are not marked as latest.
-
-## Local validation
+## Local checks
 
 ```bash
 python -m unittest discover -s tests -v
-python scripts/check_content.py --release-tag v5.3 --export-dir release-preview
+python scripts/check_content.py --release-tag v6.0 --export-dir release-preview
 ```
 
-Replace `v5.3` with the version being prepared. This creates preview assets without publishing anything. Counts include the final newline; exported TXT uses LF and both LF/CRLF variants must fit the limit.
-
-If publication fails after creating a draft, inspect that draft and its tag before retrying. A matching unpublished draft can be resumed only when its notes, exact asset names and bytes match the validated output, and its target is an ancestor of the tested commit. Existing published releases are never changed. Tags are created explicitly before publication and are never moved.
+Use the version being prepared. The preview contains two paste-ready TXT files, license and provenance documents, and release notes. A matching unpublished draft may be resumed only if its notes, target ancestry, asset names and bytes satisfy the publication checks.

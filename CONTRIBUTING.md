@@ -1,34 +1,19 @@
 # Contributing
 
-This project gets more useful when feedback is reproducible, not just “this felt better.”
+Keep this project focused on general-purpose ChatGPT preferences. Avoid personal biographies, mandatory personas, API configuration or coding-agent workflows.
 
-## Report an evaluation
+## Proposing changes
 
-Use the **Benchmark or A/B result** issue form and include, where possible:
+Start with a concrete failure observed in a conversation or a reproducible fixture. Explain the intended improvement, identify possible regressions, and propose a narrow change. Prefer official OpenAI guidance and first-hand evidence over accumulating rules. Use the [prompt change form](.github/ISSUE_TEMPLATE/prompt-change.yml).
 
-- the exact model or snapshot and the date tested;
-- the ChatGPT plan or API setup;
-- the instruction variant and an empty-instructions baseline;
-- reasoning effort, temperature, tools, and other relevant settings;
-- the testing surface (Chat, Work, or API), memory, personality, and project-level instructions when applicable;
-- the task set, sample size, and scoring method;
-- raw inputs and outputs, or a shareable subset;
-- limitations, failed cases, and anything that could bias the result.
+## Reporting evidence
 
-Negative and mixed results are useful. Please do not turn a small anecdotal test into a broad performance claim.
+Use the [evaluation protocol](EVALUATION.md). Record model, date, settings, comparison conditions, expected results and actual outputs. Report negative or inconclusive results too. Remove personal or confidential details before sharing.
 
-## Suggest a prompt change
+## Preparing a contribution
 
-Use the **Prompt change** issue form. Describe the failure mode first, then propose the smallest wording change that could address it. Include an example and note what the change might make worse.
-
-## Pull requests
-
-Keep pull requests focused and easy to review.
-
-- Preserve the project history and upstream attribution.
-- Keep the prompts in `prompts/` general-purpose; do not add contributor-specific preferences or account details.
-- Recalculate declared LF and CRLF character counts, including the final line ending. Both must fit the field limit; exports remain LF. Run `python scripts/check_content.py`.
-- Prefer primary sources for current product behavior and limits.
-- Do not claim an improvement without a comparable result or clearly label the claim as a hypothesis.
-- Keep static content validation separate from executed model comparisons.
-
+- Preserve scope, facts, established behavior and the distinction between tests of the tooling and tests of the model.
+- Maintain both prompt variants independently and keep LF and CRLF counts within field limits, including the final newline.
+- Run `python -m unittest discover -s tests -v` and `python scripts/check_content.py`.
+- Update documentation and [license/provenance notices](THIRD_PARTY_NOTICES.md) as appropriate. Only submit material you have the right to contribute under [GPL-3.0-only](LICENSE).
+- Do not alter existing release tags or attachments. See [release/README.md](release/README.md).
