@@ -105,7 +105,7 @@ class ReleasePublicationTests(unittest.TestCase):
         release = dict(id=101, tag_name="v5.1", target_commitish=self.previous,
             name="v5.1 - ChatGPT Custom Instructions", draft=draft, prerelease=False,
             body=(self.assets / "release-notes.md").read_text(),
-            assets=[dict(name=p.name, state="uploaded", size=p.stat().st_size) for p in self.assets.glob("*.txt")])
+            assets=[dict(name=name, state="uploaded", size=(self.assets / name).stat().st_size) for name in uploads])
         self.state.write_text(json.dumps(dict(release=release, uploads=uploads, creates=0, publishes=0)))
 
     def run_publication(self):
@@ -162,7 +162,16 @@ class ReleasePublicationTests(unittest.TestCase):
     def test_rejects_draft_with_different_license_bytes(self):
         self.seed_draft()
         data = json.loads(self.state.read_text())
-        data["uploads"]["LICENSE"] = "different license\n"
+        data["uploads"]["LICENSE"] = "X" * (len(data["uploads"]["LICENSE"]) - 1) + "\n"
+        self.state.write_text(json.dumps(data))
+        self.assertNotEqual(self.run_publication().returncode, 0)
+        self.assertEqual(json.loads(self.state.read_text())["publishes"], 0)
+
+    def test_rejects_draft_missing_license_attachment(self):
+        self.seed_draft()
+        data = json.loads(self.state.read_text())
+        data["release"]["assets"] = [a for a in data["release"]["assets"] if a["name"] != "LICENSE"]
+        del data["uploads"]["LICENSE"]
         self.state.write_text(json.dumps(data))
         self.assertNotEqual(self.run_publication().returncode, 0)
         self.assertEqual(json.loads(self.state.read_text())["publishes"], 0)
